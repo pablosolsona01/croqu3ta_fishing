@@ -171,7 +171,7 @@ register('cast', function(src, data)
     if not Inv.remove(src, bait.item, 1) then return fail('err_no_bait') end
 
     local hour = math.floor(tonumber(data.hour) or 12) % 24
-    local zone = ZoneAt(target, tonumber(data.waterZ))
+    local zone = ZoneAt(tonumber(data.waterZ))
     local fish = rollFish(zone, IsNight(hour), data.raining == true, rod.rare + bait.rare)
     local weight, size = rollSize(fish)
     local rarity = RarityById[fish.rarity]

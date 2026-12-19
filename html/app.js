@@ -181,7 +181,7 @@ function renderJournal() {
   const tabs = $('tabs');
   tabs.textContent = '';
   tabs.append(tabButton('all', t('filter_all')));
-  for (const z of ['sea', 'pier', 'river', 'lake']) tabs.append(tabButton(z, t('zone_' + z)));
+  for (const z of ['sea', 'lake']) tabs.append(tabButton(z, t('zone_' + z)));
 
   const chips = $('chips');
   chips.textContent = '';

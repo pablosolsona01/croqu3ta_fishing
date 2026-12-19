@@ -84,16 +84,14 @@ Config.Market = {
     fishOfTheDayBonus = 0.50, -- +50% for the fish of the day
 }
 
--- Zones change the fish table. Any water works outside them: sea below Config.SeaLevel, river above it.
--- radius in meters. Check the coordinates on your map with /fishing debug.
--- Las zonas cambian la tabla de peces. Fuera de ellas: mar por debajo de SeaLevel, río por encima.
+-- Water type is detected, there are no fishing zones: you can fish in any open water.
+-- Water at or below this height (meters) is the sea; higher water is a lake (fresh water).
+-- El tipo de agua se detecta solo: mar si está a esta altura o menos, lago si está más alta.
 Config.SeaLevel = 2.0
-Config.Zones = {
-    { type = 'pier', label = 'Del Perro Pier', coords = vec3(-1838.0, -1250.0, 8.6), radius = 140.0 },
-    { type = 'pier', label = 'Paleto Pier',    coords = vec3(-275.0, 6635.0, 7.4),   radius = 90.0 },
-    { type = 'lake', label = 'Alamo Sea',      coords = vec3(1300.0, 4000.0, 30.0),  radius = 1100.0 },
-    { type = 'lake', label = 'Land Act Reservoir', coords = vec3(1900.0, 230.0, 162.0), radius = 280.0 },
-}
+
+-- Highest the player may stand above the water surface (piers, bridges, cliffs).
+-- Altura máxima sobre el agua desde la que se puede pescar.
+Config.MaxHeightAboveWater = 25.0
 
 -- Bait shop and fish market NPCs. Remove `blip` to hide it.
 -- NPC de la tienda de cebos y del mercado. Comprueba las coordenadas en tu mapa.

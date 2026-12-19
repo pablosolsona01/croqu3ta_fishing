@@ -101,8 +101,8 @@ RegisterNetEvent(RES .. ':debug', function()
         while debugOn do
             local pos = GetEntityCoords(cache.ped)
             local ahead = pos + GetEntityForwardVector(cache.ped) * 10.0
-            local water, waterZ = Fishing.waterAt(ahead)
-            local zone, label = ZoneAt(ahead, waterZ)
+            local water, waterZ = Fishing.waterAt(ahead, pos.z)
+            local zone = water and ZoneAt(waterZ) or '-'
             local hour = GetClockHours()
             local night, rain = IsNight(hour), GetRainLevel() > 0.1
             local names = {}
@@ -115,7 +115,7 @@ RegisterNetEvent(RES .. ':debug', function()
             end
             drawText(0.015, 0.30, ('pos %.1f, %.1f, %.1f  heading %.0f'):format(pos.x, pos.y, pos.z, GetEntityHeading(cache.ped)))
             drawText(0.015, 0.33, ('water ahead: %s  z=%s'):format(tostring(water), waterZ and ('%.2f'):format(waterZ) or '-'))
-            drawText(0.015, 0.36, ('zone: %s%s  hour %d  night %s  rain %s'):format(zone, label and (' (' .. label .. ')') or '', hour, tostring(night), tostring(rain)))
+            drawText(0.015, 0.36, ('water: %s  hour %d  night %s  rain %s'):format(zone, hour, tostring(night), tostring(rain)))
             drawText(0.015, 0.39, 'fish: ' .. table.concat(names, ', '))
             Wait(0)
         end

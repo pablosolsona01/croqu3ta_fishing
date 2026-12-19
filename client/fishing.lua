@@ -11,13 +11,25 @@ local ROD_MODEL = `prop_fishing_rod_01`
 local rodItem, rodProp
 local castRes = nil -- server answer of the cast in progress
 
--- Water at a point: (true, height) or (false). The probe also finds rivers and lakes.
-function Fishing.waterAt(point)
-    local hit, pos = TestProbeAgainstWater(point.x, point.y, point.z + 10.0, point.x, point.y, point.z - 40.0)
-    if hit and pos then return true, pos.z end
-    local found, height = GetWaterHeight(point.x, point.y, point.z + 10.0)
-    if found then return true, height end
-    return false
+-- Open water at a point: (true, surface height) or (false).
+-- GTA keeps water planes under parts of the coast, so a hit alone is not enough: a downward ray
+-- from above the point must reach the surface without touching ground or a structure first.
+function Fishing.waterAt(point, standZ)
+    standZ = standZ or point.z
+    local top = standZ + 5.0
+    local waterZ
+    local hit, pos = TestProbeAgainstWater(point.x, point.y, top, point.x, point.y, top - 50.0)
+    if hit and pos then
+        waterZ = pos.z
+    else
+        local found, height = GetWaterHeight(point.x, point.y, top)
+        if found then waterZ = height end
+    end
+    if not waterZ or waterZ > top or waterZ < standZ - Config.MaxHeightAboveWater then return false end
+    local ray = StartExpensiveSynchronousShapeTestLosProbe(point.x, point.y, top, point.x, point.y, waterZ - 0.3, 1 | 16, cache.ped, 7)
+    local _, rayHit, endPos = GetShapeTestResult(ray)
+    if (rayHit == 1 or rayHit == true) and endPos and endPos.z > waterZ + 0.15 then return false end
+    return true, waterZ
 end
 
 local function hints(list)

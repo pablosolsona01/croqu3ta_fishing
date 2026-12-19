@@ -85,14 +85,10 @@ function LevelProgress(xp)
     return level, (xp - from) / (to - from), to - xp
 end
 
--- Water type at a point: the first config zone that contains it, else sea or river by height.
-function ZoneAt(coords, waterZ)
-    for _, z in ipairs(Config.Zones) do
-        local dx, dy = coords.x - z.coords.x, coords.y - z.coords.y
-        if dx * dx + dy * dy <= z.radius * z.radius then return z.type, z.label end
-    end
-    if (waterZ or coords.z) < Config.SeaLevel then return 'sea' end
-    return 'river'
+-- Water type from the height of its surface: sea at sea level, lake (fresh water) above it.
+function ZoneAt(waterZ)
+    if (tonumber(waterZ) or 0) <= Config.SeaLevel then return 'sea' end
+    return 'lake'
 end
 
 function IsNight(hour)

@@ -6,7 +6,7 @@ A free and open-source fishing script for FiveM, with a minimal, modern UI. It w
 
 ## Features
 
-- **Fish anywhere there is water.** Sea, piers, rivers and lakes each have their own fish; zones in the config only change the fish table.
+- **Fish in any open water.** No zones to set up: the script detects real water in front of you and whether it is the sea or fresh water (lakes, rivers), each with its own fish. Casting onto land never works.
 - **24 species, 5 rarities.** Night-only and rain-only fish, and a weight and length for every catch.
 - **Tension minigame.** Hold to reel, keep the line in the safe zone, and don't let it snap. Rarer fish fight harder. No cursor needed.
 - **Catch card.** Species, rarity, weight, length, value, and "New record". Epic and legendary fish get a slow-motion reveal.
@@ -29,7 +29,7 @@ A free and open-source fishing script for FiveM, with a minimal, modern UI. It w
 3. Add `ensure croqu3ta_fishing` to `server.cfg`, **after** your framework, inventory, ox_lib and oxmysql.
 4. For the admin commands, add `add_ace group.admin croqu3ta_fishing.admin allow` to `server.cfg`.
 5. Restart. The script creates its two tables on first start. There is no SQL to import.
-6. Check the shop, market and zone coordinates in `config.lua` on your map (`/fishing debug` shows your position and the fish around you).
+6. Check the shop and market coordinates in `config.lua` on your map (`/fishing debug` shows your position, the water ahead and the fish you can catch there).
 
 ### Items
 
@@ -79,7 +79,7 @@ Every option in `config.lua` has a comment in English and Spanish. Fish live in 
 | `Config.Rods`, `Config.Baits` | Price, level and stats |
 | `Config.Levels` | XP needed for each level |
 | `Config.Market` | Daily price swing and fish of the day bonus |
-| `Config.Zones` | Areas that use the pier or lake fish table |
+| `Config.SeaLevel` | Water at or below this height is the sea, higher water is a lake |
 | `Config.Shops`, `Config.Markets` | NPCs and blips |
 
 Admin commands (ace `croqu3ta_fishing.admin`): `/fishing give <id> <species> [weight]`, `/fishing resetjournal <id>`, `/fishing debug`.
