@@ -1,0 +1,14 @@
+# OS / editors
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Local test helpers
+*.log
+
+# Internal design drafts
+design/project/
+
+# Internal notes (kept locally)
+docs/

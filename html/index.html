@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fishing</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Fishing HUD (no cursor) -->
+  <div id="hud-cast" class="hud-cast hidden" aria-hidden="true">
+    <svg viewBox="0 0 120 66" width="120" height="66">
+      <path d="M10 60a50 50 0 0 1 100 0" stroke="rgba(255,255,255,0.12)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path id="cast-arc" d="M10 60a50 50 0 0 1 100 0" stroke="#f2f2f3" stroke-width="3" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    </svg>
+    <span id="cast-label" class="hud-label label"></span>
+  </div>
+
+  <div id="hud-wait" class="hud-wait hidden" aria-live="polite">
+    <span class="wait-ring" aria-hidden="true"></span>
+    <span id="wait-label" class="hud-label label"></span>
+  </div>
+
+  <div id="reel" class="reel hidden" aria-label="Line tension">
+    <div class="tension">
+      <div id="reel-danger" class="danger"></div>
+      <div id="reel-zone" class="zone"></div>
+      <div id="reel-needle" class="needle"></div>
+    </div>
+    <div class="reel-side">
+      <svg class="ring" viewBox="0 0 54 54">
+        <circle cx="27" cy="27" r="24" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="rgba(9,9,10,0.88)"/>
+        <circle id="reel-progress" cx="27" cy="27" r="24" stroke="#f2f2f3" stroke-width="2" fill="none" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 27 27)" stroke-linecap="round"/>
+        <text id="reel-pct" x="27" y="32" class="ring-v">0%</text>
+      </svg>
+      <span id="reel-label" class="reel-label label"></span>
+    </div>
+  </div>
+
+  <section id="catch" class="catch hidden" aria-live="polite">
+    <div class="catch-top label">
+      <span id="catch-rarity" class="rarity"><i></i><span></span></span>
+      <span id="catch-record" class="record label hidden"></span>
+    </div>
+    <div id="catch-art" class="fish-art"></div>
+    <div>
+      <div id="catch-name" class="fish-name display"></div>
+      <div id="catch-sub" class="fish-sub label"></div>
+    </div>
+    <div class="cstats">
+      <div class="cstat"><span id="k-weight" class="cstat-k label"></span><span id="catch-weight" class="cstat-v"></span></div>
+      <div class="cstat"><span id="k-length" class="cstat-k label"></span><span id="catch-length" class="cstat-v"></span></div>
+      <div class="cstat"><span id="k-value" class="cstat-k label"></span><span id="catch-value" class="cstat-v"></span></div>
+    </div>
+    <div class="xp label"><span id="catch-level"></span><div class="bar"><i id="catch-bar"></i></div><span id="catch-xp"></span></div>
+  </section>
+
+  <div id="hints" class="hints label hidden"></div>
+
+  <!-- Panels (cursor) -->
+  <section id="panel" class="panel hidden" aria-labelledby="p-title">
+    <header class="head">
+      <div id="p-icon" class="tile tile-lg" aria-hidden="true"></div>
+      <div class="head-text">
+        <h1 id="p-title" class="title"></h1>
+        <span id="p-caption" class="caption"></span>
+      </div>
+      <button id="close" class="icon-btn icon-btn-lg" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div id="p-top"></div>
+    <div id="tabs" class="tabs" role="tablist"></div>
+    <div id="chips" class="chips"></div>
+    <div id="list" class="list"></div>
+    <div id="p-foot" class="foot"></div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status"><span id="toast-text"></span></div>
+</div>
+<script src="fish.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

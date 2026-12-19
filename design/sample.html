@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Croqu3ta Fishing · UI sample</title>
+<link rel="stylesheet" href="../../garage/html/fonts/fonts.css">
+<style>
+:root {
+  --surface-panel: rgba(9, 9, 10, 0.88);
+  --surface-card: rgba(255, 255, 255, 0.025);
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --ink: #f2f2f3; --ink-secondary: #b9b9be; --ink-muted: #85858b; --ink-faint: #5e5e64;
+  --status-warning: #ffc44d; --status-danger: #ff7a6b; --status-success: #6ee7a8;
+  /* Rarity = state colour, used only as a 2px accent and the rarity label */
+  --r-common: #b9b9be; --r-uncommon: #6ee7a8; --r-rare: #6fb4ff; --r-epic: #c39bff; --r-legendary: #ffc44d;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; font-family: var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+/* Stand-in for the game: dusk over the sea */
+body { background:
+  radial-gradient(ellipse 60% 30% at 55% 58%, rgba(255,170,110,0.35), transparent 70%),
+  linear-gradient(180deg, #1b2433 0%, #3b3f52 38%, #6b5a5c 55%, #1c2a36 58%, #0e1820 100%); }
+.label { font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500; }
+.display { font-family: var(--font-display); text-transform: uppercase; }
+
+/* ---- Catch card ---- */
+.catch { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); width: 340px;
+  background: var(--surface-panel); border: 1px solid var(--line); border-radius: 8px; backdrop-filter: blur(14px);
+  padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.catch::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--r-legendary); }
+.catch-top { display: flex; align-items: center; justify-content: space-between; font-size: 9.5px; }
+.rarity { color: var(--r-legendary); display: flex; align-items: center; gap: 6px; }
+.rarity i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.record { padding: 3px 6px; border-radius: 3px; border: 1px solid var(--line-strong); color: var(--ink); font-size: 8.5px; }
+.fish-art { height: 92px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: var(--surface-card); border: 1px solid var(--line); color: var(--ink); }
+.fish-name { font-size: 34px; font-weight: 600; line-height: 0.95; letter-spacing: 0.02em; }
+.fish-sci { font-size: 9.5px; color: var(--ink-muted); margin-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 12px; }
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat + .stat { padding-left: 12px; border-left: 1px solid var(--line); }
+.stat-k { font-size: 8.5px; color: var(--ink-muted); }
+.stat-v { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: 0.04em; }
+.stat-v small { font-family: var(--font-body); font-size: 9px; color: var(--ink-muted); letter-spacing: 0.1em; margin-left: 3px; }
+.xp { display: flex; align-items: center; gap: 10px; font-size: 9px; color: var(--ink-secondary); }
+.bar { flex: 1; height: 2px; background: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 64%; background: var(--ink-secondary); }
+
+/* ---- Minigame (right of centre) ---- */
+.reel { position: absolute; left: calc(50% + 230px); top: 300px; display: flex; gap: 12px; align-items: stretch; }
+.tension { position: relative; width: 14px; height: 260px; border-radius: 4px; background: var(--surface-panel); border: 1px solid var(--line); }
+.zone { position: absolute; left: 2px; right: 2px; top: 34%; height: 26%; border-radius: 2px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); }
+.danger { position: absolute; left: 2px; right: 2px; top: 2px; height: 14%; border-radius: 2px; background: rgba(255,122,107,0.18); }
+.needle { position: absolute; left: -5px; right: -5px; top: 44%; height: 2px; background: var(--ink); box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+.reel-side { display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0; }
+.ring { width: 54px; height: 54px; }
+.ring-v { font-family: var(--font-display); font-size: 16px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.reel-label { font-size: 8.5px; color: var(--ink-muted); writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* ---- Key hints (garage pattern) ---- */
+.hints { position: absolute; left: 50%; transform: translateX(-50%); bottom: 40px; display: flex; gap: 16px; font-size: 10px; color: var(--ink-secondary); }
+.hint { display: flex; align-items: center; gap: 7px; }
+.key { min-width: 20px; height: 20px; padding: 0 5px; display: flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px solid var(--line-strong); background: rgba(9,9,10,0.7); color: var(--ink); font-size: 10px; letter-spacing: 0.04em; }
+
+.note { position: absolute; left: 24px; top: 20px; font-size: 9.5px; color: rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+<div class="note label">Sample · catch card + reel minigame (shown together only for review)</div>
+
+<section class="catch" aria-label="Catch">
+  <div class="catch-top label">
+    <span class="rarity"><i></i>Legendary</span>
+    <span class="record label">New record</span>
+  </div>
+  <div class="fish-art" aria-hidden="true">
+    <svg width="190" height="70" viewBox="0 0 190 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 35c22-24 70-30 110-18 16 5 28 12 36 18-8 6-20 13-36 18-40 12-88 6-110-18z"/>
+      <path d="M158 35l26-18-6 18 6 18z"/>
+      <path d="M70 19c8-10 22-14 34-12"/><path d="M78 51c6 8 16 11 26 10"/>
+      <circle cx="34" cy="31" r="2.2" fill="currentColor"/>
+      <path d="M52 24c4 7 4 15 0 22" opacity=".5"/>
+    </svg>
+  </div>
+  <div>
+    <div class="fish-name display">Bluefin Tuna</div>
+    <div class="fish-sci label">Sea · Night · Diamond rod</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-k label">Weight</span><span class="stat-v">184.6<small>KG</small></span></div>
+    <div class="stat"><span class="stat-k label">Length</span><span class="stat-v">2.41<small>M</small></span></div>
+    <div class="stat"><span class="stat-k label">Value</span><span class="stat-v">$4,920</span></div>
+  </div>
+  <div class="xp label"><span>LVL 7</span><div class="bar"><i></i></div><span>+240 XP</span></div>
+</section>
+
+<div class="reel" aria-label="Line tension">
+  <div class="tension">
+    <div class="danger"></div>
+    <div class="zone"></div>
+    <div class="needle"></div>
+  </div>
+  <div class="reel-side">
+    <svg class="ring" viewBox="0 0 54 54" aria-label="Catch progress 72%">
+      <circle cx="27" cy="27" r="24" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="rgba(9,9,10,0.88)"/>
+      <circle cx="27" cy="27" r="24" stroke="#f2f2f3" stroke-width="2" fill="none" stroke-dasharray="150.8" stroke-dashoffset="42.2" transform="rotate(-90 27 27)" stroke-linecap="round"/>
+      <text x="27" y="32" class="ring-v">72%</text>
+    </svg>
+    <span class="reel-label label">Tension</span>
+  </div>
+</div>
+
+<div class="hints label">
+  <span class="hint"><span class="key">SPACE</span><span>Hold to reel</span></span>
+  <span class="hint"><span class="key">E</span><span>Keep</span></span>
+  <span class="hint"><span class="key">ESC</span><span>Release line</span></span>
+</div>
+</body>
+</html>
