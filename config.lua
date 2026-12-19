@@ -96,11 +96,11 @@ Config.MaxHeightAboveWater = 25.0
 -- Bait shop and fish market NPCs. Remove `blip` to hide it.
 -- NPC de la tienda de cebos y del mercado. Comprueba las coordenadas en tu mapa.
 Config.Shops = {
-    { label = 'Bait Shop', coords = vec4(-1599.6, -1052.4, 13.0, 50.0), ped = 'a_m_m_hillbilly_01',
+    { label = 'Bait Shop', coords = vec4(-1830.26, -1245.47, 13.00, 59.53), ped = 'a_m_m_hillbilly_01',
       blip = { sprite = 68, color = 0, scale = 0.7 } },
 }
 Config.Markets = {
-    { label = 'Fish Market', coords = vec4(-1593.7, -1046.2, 13.0, 50.0), ped = 's_m_m_linecook',
+    { label = 'Fish Market', coords = vec4(-1828.39, -1245.32, 13.00, 345.83), ped = 's_m_m_linecook',
       blip = { sprite = 356, color = 0, scale = 0.7 } },
 }
 
