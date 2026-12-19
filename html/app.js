@@ -159,7 +159,6 @@ function renderJournal() {
   const all = state.catalog.fish;
   const caught = all.filter((f) => entries[f.id]).length;
   head('journal', t('journal'), t('journal_progress', { caught, total: all.length }));
-  $('panel').classList.add('wide');
 
   const top = $('p-top');
   top.textContent = '';
@@ -222,7 +221,6 @@ function renderJournal() {
 function renderMarket() {
   const d = state.data;
   head('market', t('market'), t('market_caption', { date: d.date }));
-  $('panel').classList.remove('wide');
   const top = $('p-top');
   top.textContent = '';
   if (d.fod) {
@@ -235,7 +233,7 @@ function renderMarket() {
   $('tabs').textContent = '';
   $('chips').textContent = '';
   const list = $('list');
-  list.className = 'list';
+  list.className = 'list cols2';
   list.textContent = '';
   let total = 0;
   if (!d.rows.length) list.append(el('div', 'empty', t('no_fish')));
@@ -270,10 +268,19 @@ function renderMarket() {
   }
 }
 
+function statBar(label, value, text) {
+  const s = el('div', 'pstat');
+  const bar = el('div', 'bar');
+  const fill = el('i');
+  fill.style.width = Math.round(Math.max(0.04, Math.min(1, value)) * 100) + '%';
+  bar.append(fill);
+  s.append(el('span', 'pstat-k label', label), bar, el('span', 'pstat-v label', text));
+  return s;
+}
+
 function renderShop() {
   const d = state.data;
   head('shop', t('shop'), t('shop_caption'));
-  $('panel').classList.remove('wide');
   $('p-top').textContent = '';
   if (state.tab !== 'baits') state.tab = 'rods';
   const tabs = $('tabs');
@@ -281,38 +288,42 @@ function renderShop() {
   tabs.append(tabButton('rods', t('rods')), tabButton('baits', t('baits')));
   $('chips').textContent = '';
   const list = $('list');
-  list.className = 'list';
+  list.className = 'list products';
   list.textContent = '';
   const rows = state.tab === 'rods' ? d.rods : d.baits;
   for (const it of rows) {
-    const row = el('div', 'row' + (it.locked ? ' locked' : ''));
-    const text = el('div', 'row-text');
-    const titleRow = el('div', 'row-title');
-    titleRow.append(el('span', 'card-title', state.catalog.items[it.item] || it.item));
-    if (it.locked) titleRow.append(el('span', 'chip static', t('requires_level', { level: it.level })));
-    const specs = el('div', 'specs label');
-    if (it.kind === 'rod') {
-      specs.append(el('span', null, `${t('tolerance')} ×${it.tolerance.toFixed(2)}`), el('span', null, `${t('rare_bonus')} +${Math.round(it.rare * 100)}%`));
-    } else {
-      specs.append(el('span', null, `${t('bite_speed')} ×${(1 / it.bite).toFixed(2)}`), el('span', null, `${t('rare_bonus')} +${Math.round(it.rare * 100)}%`));
+    const card = el('div', 'product' + (it.locked ? ' locked' : ''));
+    const art = el('div', 'product-art');
+    art.innerHTML = itemSvg(it.item, 84);
+    if (it.locked) {
+      const lock = el('span', 'chip static product-lock', t('requires_level', { level: it.level }));
+      art.append(lock);
     }
-    text.append(titleRow, specs);
-    const end = el('div', 'row-end');
+    card.append(art, el('span', 'card-title', state.catalog.items[it.item] || it.item));
+    const stats = el('div', 'pstats');
+    if (it.kind === 'rod') {
+      stats.append(statBar(t('tolerance'), (it.tolerance - 0.8) / 0.6, '×' + it.tolerance.toFixed(2)));
+    } else {
+      stats.append(statBar(t('bite_speed'), (1 / it.bite - 0.8) / 0.8, '×' + (1 / it.bite).toFixed(2)));
+    }
+    stats.append(statBar(t('rare_bonus'), it.rare / 0.35, '+' + Math.round(it.rare * 100) + '%'));
+    card.append(stats);
     const amount = state.amounts[it.item] || 1;
+    const buyRow = el('div', 'product-buy');
     const price = el('span', 'price');
     price.append(el('b', null, money(it.price * amount)));
-    end.append(price);
+    if (it.kind === 'bait') price.append(document.createTextNode(' · ' + money(it.price) + ' ' + t('each')));
+    buyRow.append(price);
     if (it.kind === 'bait') {
       const qty = el('div', 'qty');
       for (const n of [1, 10, 25]) qty.append(chip('×' + n, amount === n, () => { state.amounts[it.item] = n; render(); }));
-      end.append(qty);
+      buyRow.append(qty);
     }
-    const btn = el('button', 'btn small', t('buy'));
+    const btn = el('button', 'btn', t('buy'));
     btn.disabled = it.locked;
     btn.onclick = () => action('buy', { item: it.item, amount });
-    end.append(btn);
-    row.append(text, end);
-    list.append(row);
+    card.append(buyRow, btn);
+    list.append(card);
   }
   $('p-foot').textContent = '';
 }
@@ -342,13 +353,14 @@ function open(msg) {
   state.tab = msg.panel === 'shop' ? 'rods' : 'all';
   state.rarity = null;
   $('close').setAttribute('aria-label', t('close'));
-  $('panel').classList.remove('hidden');
+  $('sb-time').textContent = msg.clock || '';
+  $('tablet').classList.remove('hidden');
   render();
 }
 
 function close() {
   state.panel = null;
-  $('panel').classList.add('hidden');
+  $('tablet').classList.add('hidden');
   $('toast').classList.add('hidden');
 }
 

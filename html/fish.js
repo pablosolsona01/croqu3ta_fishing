@@ -17,3 +17,18 @@ function fishSvg(shape, w = 120, h = 48) {
   const body = FISH_SHAPES[shape] || FISH_SHAPES.classic;
   return `<svg width="${w}" height="${h}" viewBox="0 0 120 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
+
+// Shop items, 48x48 viewBox.
+const ROD = (n) => `<path d="M8 42L40 6"/><path d="M40 6c4 10 4 20-2 28"/><path d="M38 34v4"/><circle cx="14" cy="34" r="3.5"/>${n > 1 ? '<path d="M18 29l3-3"/>' : ''}${n > 2 ? '<path d="M22 24l3-3M26 19l3-3"/>' : ''}`;
+const ITEM_ART = {
+  fishing_rod_basic: ROD(1),
+  fishing_rod_carbon: ROD(2),
+  fishing_rod_pro: ROD(3),
+  fishing_bait_worm: '<path d="M8 30c4-8 10-8 14 0s10 8 14 0 6-8 6-8"/><circle cx="41" cy="21" r=".8" fill="currentColor"/>',
+  fishing_bait_shrimp: '<path d="M34 12c-12-2-22 6-22 16 0 6 4 10 9 10"/><path d="M21 38l-6 4M21 38l-2 6"/><path d="M34 12c4 1 6 4 6 8-8 0-12 4-14 10"/><path d="M38 10l6-4M37 9l3-6"/><path d="M22 20l4 4M18 26l5 3"/>',
+  fishing_bait_lure: '<path d="M10 24c6-8 18-10 26-4-8 8-20 10-26 4z"/><path d="M36 20l6-4M36 22l6 3"/><circle cx="16" cy="22" r="1.5" fill="currentColor"/><path d="M22 30v6c0 3-4 3-4 0"/><path d="M4 22h6"/>',
+};
+
+function itemSvg(item, size = 72) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ITEM_ART[item] || ''}</svg>`;
+}

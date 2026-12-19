@@ -22,7 +22,10 @@ end
 local function show(panel, data)
     Nui.focused = true
     SetNuiFocus(true, true)
-    SendNUIMessage({ action = 'open', panel = panel, data = data, catalog = catalog(), locale = LocaleTable() })
+    SendNUIMessage({
+        action = 'open', panel = panel, data = data, catalog = catalog(), locale = LocaleTable(),
+        clock = ('%02d:%02d'):format(GetClockHours(), GetClockMinutes()),
+    })
 end
 
 function Nui.close()
