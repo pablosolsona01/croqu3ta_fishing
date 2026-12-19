@@ -1,6 +1,6 @@
 # Croqu3ta Fishing
 
-![Croqu3ta Fishing UI](design/sample.png)
+![Croqu3ta Fishing in game](design/ingame-catch.jpg)
 
 A free and open-source fishing script for FiveM, with a minimal, modern UI. It works with **ESX**, **QBCore** and **Qbox**, and with nine inventories, detected on their own.
 
