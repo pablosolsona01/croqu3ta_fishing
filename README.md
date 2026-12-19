@@ -2,6 +2,12 @@
 
 ![Croqu3ta Fishing in game](design/ingame-catch.jpg)
 
+| Reeling | Fishing journal |
+| --- | --- |
+| ![Reel minigame with the controls on screen](design/ui-reel.png) | ![Fishing journal](design/ui-journal.png) |
+| **Bait shop** | **Fish market** |
+| ![Bait shop](design/ui-shop.png) | ![Fish market with daily prices](design/ui-market.png) |
+
 A free and open-source fishing script for FiveM, with a minimal, modern UI. It works with **ESX**, **QBCore** and **Qbox**, and with nine inventories, detected on their own.
 
 ## Features
