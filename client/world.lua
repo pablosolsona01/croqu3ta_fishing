@@ -5,13 +5,13 @@ local textShown = nil
 local function showText(key)
     if textShown == key then return end
     textShown = key
-    lib.showTextUI(L(key))
+    TextHelp.show(L(key))
 end
 
 local function hideText(key)
     if textShown and (not key or textShown == key) then
         textShown = nil
-        lib.hideTextUI()
+        TextHelp.hide()
     end
 end
 

@@ -5,7 +5,7 @@ lua54 'yes'
 name 'croqu3ta_fishing'
 author 'Croqu3ta'
 description 'Croqu3ta Fishing · free fishing with minigame, journal, levels and market for ESX, QBCore and Qbox'
-version '1.0.0'
+version '1.1.0'
 license 'GPL-3.0'
 
 dependencies {

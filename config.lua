@@ -21,8 +21,11 @@ Config.Locale = 'en'
 -- Cómo se habla con los NPC: 'auto', 'ox_target', 'qb-target' o 'textui'.
 Config.Interaction = 'auto'
 
--- Notifications: 'ox_lib', 'framework', 'okokNotify' or 'custom'. / Notificaciones.
-Config.Notify = 'ox_lib'
+-- Notifications: 'auto' (Croqu3ta Notify if started; else okokNotify, ESX/QBCore or ox_lib, whichever it finds), 'croqu3ta', 'ox_lib', 'framework', 'okokNotify' or 'custom'.
+-- Key prompts: 'auto', 'croqu3ta' or 'ox_lib'. Free Croqu3ta Notify: https://github.com/pablosolsona01/croqu3ta_notify
+-- Notificaciones y avisos de tecla.
+Config.Notify = 'auto'
+Config.TextHelp = 'auto'
 
 -- Command: '/fishing' opens the journal. Admins (ace below) also get:
 -- /fishing give <id> <species> [weight] · /fishing resetjournal <id> · /fishing debug

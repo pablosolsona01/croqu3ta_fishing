@@ -58,8 +58,8 @@ On qb-style inventories fish are `unique`, so every fish keeps its own weight an
 | --- | --- |
 | Framework | es_extended, qb-core, qbx_core |
 | Inventory | ox_inventory, qb-inventory, ps-inventory, qs-inventory, origen_inventory, codem-inventory, core_inventory, tgiann-inventory, framework default, `custom` |
-| Interaction | ox_target, qb-target, ox_lib TextUI |
-| Notify | ox_lib, framework, okokNotify, `custom` |
+| Interaction | ox_target, qb-target, key prompt of [Croqu3ta Notify](https://github.com/pablosolsona01/croqu3ta_notify) or ox_lib TextUI |
+| Notify | `auto` (default): [Croqu3ta Notify](https://github.com/pablosolsona01/croqu3ta_notify) if running, else okokNotify, ESX / QBCore or ox_lib. Or force one: `croqu3ta`, `ox_lib`, `framework`, `okokNotify`, `custom` |
 
 Fish weight is kept per item on every inventory except the ESX default one, where the average weight of the species is used.
 
