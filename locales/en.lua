@@ -100,8 +100,9 @@ Locales.en = {
     err_no_cast = 'You have no line in the water',
     -- Admin
     admin_given = 'Gave {name} to player {id}',
+    admin_forced = 'Your next cast will hook a {name}',
     admin_reset = 'Journal of player {id} reset',
-    admin_usage = 'Usage: /{cmd} give <id> <species> [weight] | resetjournal <id> | debug',
+    admin_usage = 'Usage: /{cmd} give <id> <species> [weight] | resetjournal <id> | force <species> | debug',
     admin_no_player = 'Player not found',
     admin_no_species = 'Unknown species',
     debug_on = 'Fishing debug on',

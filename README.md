@@ -82,7 +82,7 @@ Every option in `config.lua` has a comment in English and Spanish. Fish live in 
 | `Config.SeaLevel` | Water at or below this height is the sea, higher water is a lake |
 | `Config.Shops`, `Config.Markets` | NPCs and blips |
 
-Admin commands (ace `croqu3ta_fishing.admin`): `/fishing give <id> <species> [weight]`, `/fishing resetjournal <id>`, `/fishing debug`.
+Admin commands (ace `croqu3ta_fishing.admin`): `/fishing give <id> <species> [weight]`, `/fishing resetjournal <id>`, `/fishing force <species>` (your next cast hooks that species, for tests and recordings), `/fishing debug`.
 
 ## For developers
 

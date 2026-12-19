@@ -4,6 +4,7 @@
 local pending = {}  -- src -> the cast in progress
 local lastAction = {} -- src -> { [action] = GetGameTimer() }
 local stats = {}    -- owner -> { xp, total }
+local forced = {}   -- src -> species id for the next cast (admin, for recordings and tests)
 local current = '?' -- callback being handled, for debug output
 
 local function fail(key, vars)
@@ -173,6 +174,7 @@ register('cast', function(src, data)
     local hour = math.floor(tonumber(data.hour) or 12) % 24
     local zone = ZoneAt(tonumber(data.waterZ))
     local fish = rollFish(zone, IsNight(hour), data.raining == true, rod.rare + bait.rare)
+    if forced[src] then fish, forced[src] = FishById[forced[src]], nil end
     local weight, size = rollSize(fish)
     local rarity = RarityById[fish.rarity]
     local biteIn = math.floor(math.random(Config.Cast.biteMin, Config.Cast.biteMax) * bait.bite)
@@ -428,6 +430,11 @@ RegisterCommand(Config.Command, function(src, args)
         Db.resetJournal(owner)
         stats[owner] = nil
         return reply(src, L('admin_reset', { id = target }))
+    elseif sub == 'force' and src > 0 then
+        local f = FishById[args[2] or '']
+        if not f then return reply(src, L('admin_no_species')) end
+        forced[src] = f.id
+        return reply(src, L('admin_forced', { name = FishLabel(f) }))
     elseif sub == 'debug' and src > 0 then
         TriggerClientEvent(RES .. ':debug', src)
         return
@@ -441,6 +448,7 @@ AddEventHandler('playerDropped', function()
     local src = source
     pending[src] = nil
     lastAction[src] = nil
+    forced[src] = nil
 end)
 
 -- Server export for other resources: fishing level of a player.
