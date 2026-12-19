@@ -270,3 +270,27 @@ button { font-family: inherit; }
 .statusbar { display: none; }
 .tablet .panel { padding: 22px 28px 24px; }
 .tablet .foot .btn { margin-left: auto; }
+
+/* Visible controls next to every action */
+.key-lg { min-width: 30px; height: 26px; padding: 0 8px; font-size: 11px; font-weight: 600; transition: background 80ms, color 80ms; }
+.key-xl { min-width: 64px; height: 40px; padding: 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; border-color: var(--ink); }
+.key.on { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
+.guide { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 6px 12px 6px 6px; border-radius: 6px; background: var(--surface-panel); border: 1px solid var(--line); font-size: 10px; color: var(--ink-secondary); }
+
+.hud-bite { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 28px 14px; border-radius: 8px; background: var(--surface-panel); border: 1px solid rgba(255,196,77,0.35); }
+.hud-bite .key-xl { animation: pulse-key 380ms ease-in-out infinite alternate; }
+.bite-label { font-size: 28px; font-weight: 600; letter-spacing: 0.06em; color: var(--status-warning); line-height: 1; }
+.bite-timer { width: 140px; height: 2px; border-radius: 1px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.bite-timer i { display: block; height: 100%; width: 100%; background: var(--status-warning); }
+@keyframes pulse-key { from { transform: scale(1); } to { transform: scale(1.08); background: var(--ink); color: var(--ink-inverse); } }
+
+.reel-guide { align-self: center; display: flex; flex-direction: column; gap: 9px; padding: 12px 14px; border-radius: 8px; background: var(--surface-panel); border: 1px solid var(--line); font-size: 10px; color: var(--ink-secondary); }
+.reel-guide .key { align-self: flex-start; }
+.g-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.g-row b { width: 12px; text-align: center; color: var(--ink); font-weight: 600; }
+.g-zone i { width: 12px; height: 8px; border-radius: 2px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); }
+
+/* Bottom hints: bigger and on a panel so they read over any scene */
+.hints { font-size: 11px; color: var(--ink); gap: 10px; }
+.hint { padding: 5px 10px 5px 5px; border-radius: 6px; background: var(--surface-panel); border: 1px solid var(--line); }
+.hints .key { min-width: 26px; height: 24px; font-size: 11px; font-weight: 600; }

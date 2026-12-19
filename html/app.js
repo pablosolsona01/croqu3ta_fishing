@@ -67,14 +67,25 @@ function toast(text, error) {
 function hud(msg) {
   const mode = msg.mode;
   $('hud-cast').classList.toggle('hidden', mode !== 'cast');
-  $('hud-wait').classList.toggle('hidden', mode !== 'wait' && mode !== 'bite');
+  $('hud-wait').classList.toggle('hidden', mode !== 'wait');
+  $('hud-bite').classList.toggle('hidden', mode !== 'bite');
   $('reel').classList.toggle('hidden', mode !== 'reel');
   if (mode === 'cast') {
     $('cast-arc').setAttribute('stroke-dashoffset', String(100 - Math.round(msg.power * 100)));
     $('cast-label').textContent = t('hud_power');
-  } else if (mode === 'wait' || mode === 'bite') {
-    $('hud-wait').classList.toggle('bite', mode === 'bite');
-    $('wait-label').textContent = t(mode === 'bite' ? 'hud_bite' : 'hud_waiting');
+    $('cast-guide').textContent = t('guide_cast');
+    $('cast-key').classList.toggle('on', !!msg.held);
+  } else if (mode === 'wait') {
+    $('wait-label').textContent = t('hud_waiting');
+  } else if (mode === 'bite') {
+    $('bite-label').textContent = t('hud_bite');
+    const bar = $('bite-timer');
+    bar.style.transition = 'none';
+    bar.style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bar.style.transition = `width ${msg.reaction}ms linear`;
+      bar.style.width = '0%';
+    }));
   } else if (mode === 'reel') {
     const top = (v) => ((1 - v) * 100).toFixed(2) + '%';
     $('reel-zone').style.top = top(msg.high);
@@ -86,6 +97,10 @@ function hud(msg) {
     $('reel-pct').textContent = Math.round(p * 100) + '%';
     $('reel').classList.toggle('hot', msg.t >= msg.danger);
     $('reel-label').textContent = t('hud_tension');
+    $('reel-key').classList.toggle('on', !!msg.held);
+    $('g-hold').textContent = t('guide_hold');
+    $('g-release').textContent = t('guide_release');
+    $('g-zone').textContent = t('guide_zone');
   }
 }
 

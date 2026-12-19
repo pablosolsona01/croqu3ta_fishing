@@ -43,7 +43,7 @@ Config.Cast = {
     maxDistance = 22.0,  -- meters at full power
     biteMin = 5000,      -- ms, before the bait multiplier
     biteMax = 20000,
-    reactionTime = 1800, -- ms to press after the bite before the fish leaves
+    reactionTime = 2500, -- ms to press after the bite before the fish leaves
     pendingTimeout = 120000, -- ms a cast stays valid on the server
     maxMoveDistance = 12.0, -- meters the player may move between cast and catch
 }

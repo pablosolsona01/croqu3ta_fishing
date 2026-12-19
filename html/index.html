@@ -16,11 +16,18 @@
       <path id="cast-arc" d="M10 60a50 50 0 0 1 100 0" stroke="#f2f2f3" stroke-width="3" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
     </svg>
     <span id="cast-label" class="hud-label label"></span>
+    <div class="guide label"><span id="cast-key" class="key key-lg">SPACE</span><span id="cast-guide"></span></div>
   </div>
 
   <div id="hud-wait" class="hud-wait hidden" aria-live="polite">
     <span class="wait-ring" aria-hidden="true"></span>
     <span id="wait-label" class="hud-label label"></span>
+  </div>
+
+  <div id="hud-bite" class="hud-bite hidden" aria-live="assertive">
+    <span class="key key-xl">SPACE</span>
+    <span id="bite-label" class="bite-label display"></span>
+    <div class="bite-timer"><i id="bite-timer"></i></div>
   </div>
 
   <div id="reel" class="reel hidden" aria-label="Line tension">
@@ -36,6 +43,12 @@
         <text id="reel-pct" x="27" y="32" class="ring-v">0%</text>
       </svg>
       <span id="reel-label" class="reel-label label"></span>
+    </div>
+    <div class="reel-guide label">
+      <span id="reel-key" class="key key-lg">SPACE</span>
+      <span class="g-row"><b>↑</b><span id="g-hold"></span></span>
+      <span class="g-row"><b>↓</b><span id="g-release"></span></span>
+      <span class="g-row g-zone"><i></i><span id="g-zone"></span></span>
     </div>
   </div>
 

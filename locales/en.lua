@@ -20,8 +20,12 @@ Locales.en = {
     -- HUD
     hud_power = 'Cast',
     hud_waiting = 'Waiting for a bite',
-    hud_bite = 'Bite!',
+    hud_bite = 'Strike!',
     hud_tension = 'Tension',
+    guide_cast = 'Hold, release to cast',
+    guide_hold = 'Hold: tension up',
+    guide_release = 'Release: tension down',
+    guide_zone = 'Keep the line in the light zone',
     hint_cast = 'Hold to cast',
     hint_strike = 'Strike',
     hint_reel = 'Hold to reel',

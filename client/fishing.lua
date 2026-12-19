@@ -105,7 +105,7 @@ local function castPhase()
         if charging then
             local t = ((GetGameTimer() - startAt) / 1100.0) % 2.0
             power = t <= 1.0 and t or 2.0 - t
-            hud({ mode = 'cast', power = power })
+            hud({ mode = 'cast', power = power, held = true })
             if released(KEY_ACTION) then break end
         end
     end
@@ -175,7 +175,7 @@ local function reelPhase()
     local zoneSize = d.zone
     local drift = (castRes.rarity == 'rare' or castRes.rarity == 'epic' or castRes.rarity == 'legendary') and 0.12 * d.pull or 0.0
     local centerMin, centerMax = zoneSize / 2 + 0.05, DANGER - 0.03 - zoneSize / 2
-    local fillTime = 4.0 + d.pull * 4.0
+    local fillTime = 3.5 + d.pull * 3.5
     local t, progress, red = 0.35, 0.2, 0
     local burst, burstUntil = 0.0, 0
     local last = GetGameTimer()
@@ -196,17 +196,18 @@ local function reelPhase()
         center = math.max(centerMin, math.min(centerMax, center))
         local low, high = center - zoneSize / 2, center + zoneSize / 2
 
-        t = t + ((held(KEY_ACTION) and 1.05 or -0.6) + burst * 0.9) * dt
+        local reeling = held(KEY_ACTION)
+        t = t + ((reeling and 0.8 or -0.5) + burst * 0.7) * dt
         t = math.max(0.0, math.min(1.0, t))
 
         if t >= low and t <= high then
             progress = progress + dt / fillTime
         else
-            progress = progress - dt / 9.0
+            progress = progress - dt / 12.0
         end
         if t >= DANGER then red = red + dt * 1000 else red = math.max(0, red - dt * 500) end
 
-        hud({ mode = 'reel', t = t, progress = progress, low = low, high = high, danger = DANGER, red = red / d.snap, rarity = castRes.rarity })
+        hud({ mode = 'reel', held = reeling, t = t, progress = progress, low = low, high = high, danger = DANGER, red = red / d.snap, rarity = castRes.rarity })
 
         if red >= d.snap then
             call('lose')
