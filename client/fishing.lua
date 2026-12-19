@@ -197,7 +197,8 @@ local function reelPhase()
         local low, high = center - zoneSize / 2, center + zoneSize / 2
 
         local reeling = held(KEY_ACTION)
-        t = t + ((reeling and 0.8 or -0.5) + burst * 0.7) * dt
+        -- Releasing always beats the strongest pull (max burst 1.25 * 0.55 = 0.69 < 0.85), so the line can always come down.
+        t = t + ((reeling and 0.8 or -0.85) + burst * 0.55) * dt
         t = math.max(0.0, math.min(1.0, t))
 
         if t >= low and t <= high then
